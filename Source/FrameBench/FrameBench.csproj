@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Images/Demo/OfflineSite.png" />
+    <Reference Include="OpenCvSharp">
+      <HintPath>../FireCandidateValidator/lib/OpenCvSharp.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <DetectorOutput>../FireCandidateValidator/bin/x64/$(Configuration)</DetectorOutput>
+  </PropertyGroup>
+
+  <ItemGroup Condition="Exists('$(DetectorOutput)/FireCandidateValidator.exe')">
+    <Content Include="$(DetectorOutput)/FireCandidateValidator.exe;$(DetectorOutput)/OpenCvSharp.dll">
+      <Link>FireCandidateValidator/%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="$(DetectorOutput)/dll/x64/*.dll">
+      <Link>FireCandidateValidator/dll/x64/%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

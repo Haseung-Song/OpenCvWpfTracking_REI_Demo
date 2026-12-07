@@ -1,0 +1,32 @@
+<UserControl x:Class="FrameBench.Views.MonitorPane"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:FrameBench.Views">
+
+    <Viewbox Stretch="Uniform">
+        <Grid Width="640"
+              Height="360"
+              ClipToBounds="True"
+              Background="#172E36">
+            <local:DemoScene x:Name="Scene" />
+
+            <MediaElement x:Name="Player"
+                          LoadedBehavior="Manual"
+                          UnloadedBehavior="Close"
+                          Stretch="UniformToFill"
+                          MediaFailed="OnMediaFailed"
+                          MediaOpened="OnMediaOpened"
+                          MediaEnded="OnMediaEnded"
+                          Visibility="Collapsed" />
+
+            <Canvas x:Name="Overlay"
+                    Background="Transparent"
+                    ClipToBounds="True"
+                    MouseLeftButtonDown="BeginRegion"
+                    MouseMove="PreviewRegion"
+                    MouseLeftButtonUp="CommitRegion"
+                    LostMouseCapture="OnCaptureLost" />
+        </Grid>
+    </Viewbox>
+
+</UserControl>

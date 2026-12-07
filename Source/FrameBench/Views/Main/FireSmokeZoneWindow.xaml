@@ -1,0 +1,138 @@
+<Window x:Class="FrameBench.Views.FireSmokeZoneWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:FrameBench.Views"
+        Title="FIRE / SMOKE ZONE SETTING" Width="1240" Height="820"
+        MinWidth="1000" MinHeight="720" Background="#20272D"
+        WindowStartupLocation="CenterOwner"
+        Foreground="{StaticResource Ink}" FontFamily="Segoe UI, Malgun Gothic" FontSize="12">
+
+    <Window.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource ZoneButtonStyle}" />
+
+        <Style x:Key="ZoneToolButtonStyle" TargetType="Button" BasedOn="{StaticResource ZoneButtonStyle}">
+            <Setter Property="MinWidth" Value="88" />
+            <Setter Property="MinHeight" Value="36" />
+            <Setter Property="Padding" Value="14,6" />
+            <Setter Property="Margin" Value="0,0,12,6" />
+        </Style>
+
+        <Style x:Key="ZoneCard" TargetType="Border">
+            <Setter Property="Background" Value="#343E47" />
+            <Setter Property="BorderBrush" Value="#8197A3" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Padding" Value="8" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource ZoneCard}" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="FIRE / SMOKE ZONE SETTING" FontSize="20" FontWeight="Bold"
+                           Foreground="#FFAC91" Margin="0,0,0,9" />
+                <WrapPanel Margin="0,0,0,2">
+                    <Button x:Name="ChooseEo" Content="EO" Tag="EO" Click="SelectChannel" Style="{StaticResource ZoneToolButtonStyle}" />
+                    <Button x:Name="ChooseIr" Content="IR" Tag="IR" Click="SelectChannel" Style="{StaticResource ZoneToolButtonStyle}" />
+                    <Button Content="그리기" Click="StartDrawing" Style="{StaticResource ZoneToolButtonStyle}" />
+                    <Button Content="다시 그리기" Click="StartRedraw" Style="{StaticResource ZoneToolButtonStyle}" />
+                    <CheckBox x:Name="ShowOverlay" Content="EO·IR 영상에 구역 표시"
+                              Foreground="#BDCBD3" VerticalAlignment="Center" Margin="4,0,0,6"
+                              Checked="ChangeOverlay" Unchecked="ChangeOverlay" />
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="350" />
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource ZoneCard}" Background="Black" Margin="0,0,12,0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" x:Name="ChannelHeading" Text="EO / REFERENCE SNAPSHOT"
+                               Foreground="#FFAC91" FontWeight="Bold" Margin="0,1,0,8" />
+                    <local:MonitorPane x:Name="Preview" />
+                </DockPanel>
+            </Border>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Border Style="{StaticResource ZoneCard}" Margin="0,0,0,8">
+                    <StackPanel>
+                        <TextBlock Text="CAPTURE STATUS" Foreground="#B0DFED" FontWeight="Bold" Margin="0,1,0,8" />
+                        <Grid Margin="0,0,0,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="82" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock FontWeight="Bold" Text="CHANNEL   :&#10;MODE          :&#10;PAN / TILT  :&#10;ZOOM          :&#10;CAPTURE    :&#10;DEVICE       :" />
+                            <TextBlock Grid.Column="1" x:Name="CaptureStatus" Foreground="#B0DFED" />
+                        </Grid>
+                        <TextBlock Text="PTZ SIM   /   EO SIM   /   IR SIM" Foreground="#8FD3FF" Margin="0,2,0,6" />
+                        <TextBlock x:Name="CaptureHint" Text="모의 장면 준비" FontWeight="Bold" Foreground="#FFD166" />
+                        <DockPanel Margin="0,10,0,0">
+                            <Button DockPanel.Dock="Right" Content="이동 후 캡처" Click="CapturePreset"
+                                    Margin="0,2,0,2" />
+                            <ComboBox x:Name="ScenePresets" DisplayMemberPath="Name" MinHeight="27" Margin="0,2,10,2" />
+                        </DockPanel>
+                        <ComboBox x:Name="Scenes" DisplayMemberPath="Label" SelectionChanged="ShowScene" MinHeight="28" Margin="0,10,0,7" />
+                        <WrapPanel>
+                            <Button Content="장면 삭제" Click="DeleteScene" />
+                            <Button Content="장면 상세" Click="ShowDetails" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="1" Style="{StaticResource ZoneCard}">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="ZONE EDIT" Foreground="#FFD166" FontWeight="Bold" Margin="0,0,0,6" />
+                        <StackPanel DockPanel.Dock="Bottom" Margin="0,7,0,0">
+                            <UniformGrid Columns="2">
+                                <ComboBox x:Name="ZoneKind" SelectedIndex="0" MinHeight="26" Margin="0,0,6,0">
+                                    <ComboBoxItem Content="주의" />
+                                    <ComboBoxItem Content="경고" />
+                                </ComboBox>
+                                <ComboBox x:Name="ZoneTarget" SelectedIndex="0" MinHeight="26">
+                                    <ComboBoxItem Content="BOTH" />
+                                    <ComboBoxItem Content="FIRE" />
+                                    <ComboBoxItem Content="SMOKE" />
+                                </ComboBox>
+                            </UniformGrid>
+                            <WrapPanel Margin="0,8,0,0">
+                                <Button Content="수정" Click="EditZone" />
+                                <Button Content="삭제" Click="DeleteScene" />
+                            </WrapPanel>
+                        </StackPanel>
+                        <Border BorderBrush="#6B818F" BorderThickness="1" Background="#252E35" Padding="6">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" x:Name="ZoneCaption" Text="저장된 구역 없음"
+                                           Foreground="#FFD166" Margin="0,0,0,4" />
+                                <local:MonitorPane x:Name="DetailPreview" Visibility="Collapsed" IsHitTestVisible="False" />
+                            </DockPanel>
+                        </Border>
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <DockPanel Grid.Row="2" Margin="0,8,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="저장" Click="Save" />
+                <Button Content="닫기" IsCancel="True" />
+            </StackPanel>
+            <TextBlock x:Name="Hint" Text="모의 영상을 기준으로 저장 장면과 구역을 관리합니다."
+                       Foreground="#FFD166" TextWrapping="Wrap" VerticalAlignment="Top" />
+        </DockPanel>
+    </Grid>
+</Window>

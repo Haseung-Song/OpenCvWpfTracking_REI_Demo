@@ -1,0 +1,17 @@
+# Visual Studio / generated build output
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local application state and diagnostics
+workspace.json
+*.rei-backup
+*.log
+Thumbs.db
+Desktop.ini
+
+# Run executables and required native libraries are intentionally tracked.
